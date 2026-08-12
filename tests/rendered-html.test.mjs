@@ -383,7 +383,7 @@ test("görünür public bağlantılar kırık route üretmez", async () => {
 });
 
 test("telif bildirimi genel iletisimden ayridir ve gizli durum erisimi korunur", async () => {
-  const [schema, repository, submitApi, adminApi, messagesPage, auditRepository, proxy] = await Promise.all([
+  const [schema, repository, submitApi, adminApi, messagesPage, auditRepository, proxy, takedownRunbook] = await Promise.all([
     readFile(new URL("../db/schema.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/lib/copyright-notices.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/api/copyright-notices/route.ts", import.meta.url), "utf8"),
@@ -391,10 +391,13 @@ test("telif bildirimi genel iletisimden ayridir ve gizli durum erisimi korunur",
     readFile(new URL("../app/studio/messages/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/lib/studio-admin.ts", import.meta.url), "utf8"),
     readFile(new URL("../proxy.ts", import.meta.url), "utf8"),
+    readFile(new URL("../docs/copyright-takedown-runbook.md", import.meta.url), "utf8"),
   ]);
   const copyrightPage = await (await request("/copyright")).text();
   const reportPage = await (await request("/copyright/report")).text();
   assert.match(copyrightPage, /href="\/copyright\/report"/);
+  assert.match(copyrightPage, /geçici olarak erişimden kaldırılabilir/);
+  assert.match(copyrightPage, /fiziksel dosyayı silmez/);
   assert.match(reportPage, /action="\/api\/copyright-notices"/);
   assert.match(reportPage, /name="good_faith"/);
   assert.match(reportPage, /name="authorized"/);
@@ -412,6 +415,8 @@ test("telif bildirimi genel iletisimden ayridir ve gizli durum erisimi korunur",
   assert.match(messagesPage, /\/api\/admin\/copyright-notices\//);
   assert.match(auditRepository, /"noticeId", "previousStatus", "newStatus"/);
   assert.doesNotMatch(auditRepository, /claimantEmail|rightsExplanation|workDescription/);
+  assert.match(takedownRunbook, /`archived`/);
+  assert.match(takedownRunbook, /fiziksel medya silme veya kalici ihlal/);
   assert.match(proxy, /\/copyright\/status\//);
 
   const invalidStatus = await request("/copyright/status/not-a-valid-token");
