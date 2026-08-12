@@ -47,7 +47,7 @@
 
 ## P1 - Operasyon ve gelir
 
-0. Tamamlandi: genel iletisimden ayrilan, dosya/kimlik belgesi istemeyen telif bildirimi; 90 gunluk hashli gizli durum baglantisi; Studio durum/public yanit yonetimi ve audit kaydi. Kalan dis is: karsi bildirim, resmi tebligat, SLA ve production saklama/silme politikasini hukuk incelemesiyle kesinlestirmek.
+0. Tamamlandi: genel iletisimden ayrilan, dosya/kimlik belgesi istemeyen telif bildirimi; 90 gunluk hashli gizli durum baglantisi; Studio durum/public yanit yonetimi ve audit kaydi. Urun karari ADR-055 ile kayda gecti: yeterince belirli/makul bildirimde hedef icerik inceleme boyunca geri alinabilir bicimde arsivlenir, icerik sorumlusuna hak/lisans kanitiyla yanit firsati verilir; bildirim tek basina fiziksel medya silmez. Operator akisi `docs/copyright-takedown-runbook.md` icindedir. Kalan dis is: resmi tebligat, kesin cevap hedefi, karsi bildirim formu ve production saklama/purge suresini hukuk incelemesiyle kesinlestirmek.
 1. Tamamlandi: cihaz-yerel reklam tercihi, onaydan once sifir Google istegi, footer/gizlilikten tercih degistirme ve localhosta kilitli test/canli ortam siniri. Kalan dis is: production reklam saglayicisi secilirse sertifikali CMP/provider, bolgesel onay sinyali, hukuki metin ve gercek publisher/slot yapilandirmasini ayri incelemeyle baglamak.
 2. Tamamlandi: kimliksiz Core Web Vitals/genel istemci hata allowlist'i, GPC/DNT
    siniri, tokenli rotalari maskeleyen same-origin kalite endpoint'i, calisan
